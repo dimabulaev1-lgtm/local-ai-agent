@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Локальный ИИ-агент, который управляет компьютером</title>
+<meta name="description" content="Автономный агент на локальной модели: управление компьютером через терминал за 15 секунд и через экран за 40–50 секунд. Без API, без видеокарты, 0 ₽ за запрос.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">ИИ-агент<span class="dot">.</span></a>
+    <nav>
+      <a href="#what">Что это</a>
+      <a href="#how">Как работает</a>
+      <a href="#results">Результаты</a>
+      <a href="#code">Код</a>
+      <a href="#run">Запуск</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ОПД · 1 курс · 2026</p>
+      <h1>Локальный ИИ-агент,<br>который управляет компьютером</h1>
+      <p class="lead">
+        Модель работает на обычном процессоре, без видеокарты и без облака.
+        Терминальный канал справляется с задачей примерно за <b>15 секунд</b>,
+        графический — за <b>40–50 секунд</b>.
+      </p>
+      <div class="badges">
+        <span class="badge green">≈ 15 с — терминал</span>
+        <span class="badge amber">40–50 с — экран</span>
+        <span class="badge">0 ₽ за запрос</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#code">Посмотреть код</a>
+        <a class="btn" href="#run">Как запустить</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" class="section">
+    <div class="wrap">
+      <h2>Что это</h2>
+      <p class="sub">Агент — это стажёр: смотрит на экран, думает и нажимает кнопки. Модель — его мозг, скрипт — руки.</p>
+      <div class="grid three">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>Смотрит</h3>
+          <p>Скриншот экрана или вывод предыдущей команды.</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>Решает</h3>
+          <p>Локальная модель на процессоре предлагает одно действие.</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>Делает</h3>
+          <p>Клик, горячая клавиша или bash-команда — и снова по кругу.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section alt">
+    <div class="wrap">
+      <h2>Как работает</h2>
+      <p class="sub">Один и тот же цикл в двух каналах. Разница только в том, что модель получает на вход: строку текста или картинку.</p>
+
+      <div class="grid two">
+        <article class="panel">
+          <h3 class="cyan">Терминал — 15 секунд</h3>
+<pre><code>while step &lt;= STEPS:
+    cmd = ask(history)        <span class="c"># модель решает</span>
+    rc, out = run_ssh(cmd)    <span class="c"># ноутбук делает</span>
+    history.append(rc, out)   <span class="c"># ответ — обратно</span></code></pre>
+        </article>
+        <article class="panel">
+          <h3 class="violet">Экран — 40–50 секунд</h3>
+<pre><code>frame  = capture()            <span class="c"># что на экране</span>
+action = ask_vision(frame)    <span class="c"># модель решает</span>
+execute(action)               <span class="c"># клик мышью</span></code></pre>
+        </article>
+      </div>
+
+      <div class="arch">
+        <div class="box">
+          <b>ПК</b>
+          <span>Ryzen 3 · 32 ГБ<br>без GPU</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="box accent">
+          <b>Агент</b>
+          <span>SSH или GUI<br>один канал за раз</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="box">
+          <b>Ноутбук</b>
+          <span>Pentium · 4 ГБ<br>Ubuntu</span>
+        </div>
+      </div>
+      <p class="note">Нужен хотя бы один компьютер или сервер, способный запустить модель, — от него зависит скорость. При желании модель запускается даже на телефоне: медленнее, но работает.</p>
+    </div>
+  </section>
+
+  <section id="results" class="section">
+    <div class="wrap">
+      <h2>Результаты</h2>
+      <p class="sub">Одна задача, один ноутбук, одна и та же модель.</p>
+
+      <div class="compare">
+        <div class="bar-row">
+          <span class="bar-label">SSH</span>
+          <div class="bar-track"><div class="bar green" style="width:33%">15 с</div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">GUI</span>
+          <div class="bar-track"><div class="bar amber" style="width:100%">40–50 с</div></div>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr><th>Показатель</th><th>SSH</th><th>GUI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Скорость шага</td><td class="green-text">≈ 15 секунд</td><td class="amber-text">40–50 секунд</td></tr>
+          <tr><td>Видно, что происходит</td><td>нет</td><td>да, каждое действие</td></tr>
+          <tr><td>Работает без консоли</td><td>нет</td><td>да</td></tr>
+          <tr><td>Нужна vision-модель</td><td>нет</td><td>да</td></tr>
+          <tr><td>Стоимость запроса</td><td>0 ₽</td><td>0 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="models" class="section alt">
+    <div class="wrap">
+      <h2>Модели</h2>
+      <p class="sub">Шесть локальных моделей прошли проверку. Для экрана нужна модель крупнее — 4B не попадает по пикселям.</p>
+      <table class="table">
+        <thead><tr><th>Модель</th><th>Скорость</th><th>Наблюдение</th></tr></thead>
+        <tbody>
+          <tr><td>gemma-3-4b</td><td>высокая</td><td>не считает пиксели</td></tr>
+          <tr><td>gemma-3-12b</td><td>низкая</td><td>попадает по элементам, но медленно</td></tr>
+          <tr><td>gemma-4-12b QAT</td><td>средняя</td><td>лучшее качество, любит отвлекаться</td></tr>
+          <tr><td>granite-vision-3.2</td><td>высокая</td><td>ломается на кириллице</td></tr>
+          <tr><td>Magistral-Small</td><td>очень низкая</td><td>до 20 минут на ответ</td></tr>
+          <tr><td>Qwen3.5-9b</td><td>средняя</td><td>лучший баланс скорости и качества</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="code" class="section">
+    <div class="wrap">
+      <h2>Код</h2>
+      <p class="sub">Четыре места, вокруг которых держится проект. Два цикла — на схеме выше.</p>
+
+      <div class="grid two">
+        <article class="panel">
+          <h3>Настройки</h3>
+<pre><code>GOAL  = <span class="s">"покажи свободное место"</span>
+MODEL = <span class="s">"qwen3.5-9b"</span>
+STEPS = <span class="n">25</span>            <span class="c"># больше агент не сделает</span></code></pre>
+        </article>
+        <article class="panel">
+          <h3>Предохранители</h3>
+<pre><code>if danger(cmd):       <span class="c"># rm -rf /, shutdown</span>
+    reject(cmd)
+if step &gt; STEPS:      <span class="c"># агент конечен</span>
+    stop()</code></pre>
+        </article>
+        <article class="panel">
+          <h3>Обратная связь</h3>
+<pre><code><span class="c"># было: результат терялся</span>
+history.append(<span class="s">"Продолжай."</span>)
+<span class="c"># стало: модель видит вывод</span>
+history.append(<span class="s">f"rc={rc}\n{out}"</span>)</code></pre>
+        </article>
+        <article class="panel">
+          <h3>Запись кадров</h3>
+<pre><code><span class="c"># только по действиям агента</span>
+recorder.save(frame, phase=<span class="s">"before"</span>)
+execute(action)
+recorder.save(capture(), phase=<span class="s">"after"</span>)</code></pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="run" class="section alt">
+    <div class="wrap">
+      <h2>Как запустить</h2>
+      <div class="grid two">
+        <div>
+          <h3>1. Зависимости</h3>
+<pre><code>pip install paramiko openai websockets \
+    pyautogui pillow mss pyperclip</code></pre>
+        </div>
+        <div>
+          <h3>2. Скрипты</h3>
+<pre><code><span class="c"># терминальный канал</span>
+python ssh_agent.py
+
+<span class="c"># графический канал</span>
+python gui_server.py   <span class="c"># на ПК</span>
+python gui_client.py   <span class="c"># на ноутбуке</span></code></pre>
+        </div>
+      </div>
+      <p class="note">Задача задаётся переменной <code>GOAL</code> в начале скрипта — можно менять, не трогая программу. Одновременно работает только один канал.</p>
+    </div>
+  </section>
+
+  <section id="try" class="section try">
+    <div class="wrap try-wrap">
+      <div>
+        <h2>Попробовать самому</h2>
+        <p class="sub">Код, инструкция и скриншоты — в репозитории. Ссылка обновляется перед защитой.</p>
+        <p class="url" id="site-url">example.github.io/ai-agent</p>
+      </div>
+      <figure class="qr">
+        <img src="qr.png" alt="QR-код со ссылкой на репозиторий проекта" width="220" height="220">
+        <figcaption>Наведи камеру телефона</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Проект по ОПД · 2026</span>
+    <span>Python · локальная модель · без облака</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
